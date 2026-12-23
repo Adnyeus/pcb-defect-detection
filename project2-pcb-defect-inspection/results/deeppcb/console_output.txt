@@ -1,0 +1,166 @@
+(DIP_Env.venv) PS D:\Study\Semester 7\EE-333 Digital Image Processing\Project> python EE333_PCB_Inspection.py
+DeepPCB not found locally - cloning from GitHub (needs Internet ON) ...
+Cloning into 'D:\Study\Semester 7\EE-333 Digital Image Processing\Project\DeepPCB'...
+remote: Enumerating objects: 4584, done.
+remote: Counting objects: 100% (4584/4584), done.
+remote: Compressing objects: 100% (4483/4483), done.
+remote: Total 4584 (delta 89), reused 4578 (delta 89), pack-reused 0 (from 0)
+Receiving objects: 100% (4584/4584), 85.48 MiB | 2.63 MiB/s, done.
+Resolving deltas: 100% (89/89), done.
+Updating files: 100% (4548/4548), done.
+Dataset root: D:\Study\Semester 7\EE-333 Digital Image Processing\Project\DeepPCB\PCBData
+Train/val pairs: 1000   Test pairs: 500
+Defects per class (train / test):
+  1 open      :  1283 /   659
+  2 short     :  1028 /   478
+  3 mousebite :  1379 /   586
+  4 spur      :  1142 /   483
+  5 copper    :  1010 /   464
+  6 pin-hole  :  1031 /   470
+
+==============================================================================
+E1: DATA OVERVIEW AND HISTOGRAM ANALYSIS
+==============================================================================
+Example 20085291: Otsu threshold = 39; copper (dark) fraction = 0.175
+Distinct grey levels in a JPEG test image: 81 (ideal binary image: 2)
+Saved: D:\Study\Semester 7\EE-333 Digital Image Processing\Project\outputs\E1_histogram_otsu.png
+Saved: D:\Study\Semester 7\EE-333 Digital Image Processing\Project\outputs\E1_defect_classes.png
+
+==============================================================================
+E2: REGISTRATION BY PHASE CORRELATION
+==============================================================================
+Measured residual offsets over 1500 pairs: median 0.69 px, 95th pct 3.20 px, max 13.06 px
+Pairs with offset >= 1 px: 28.5%   >= 2 px: 11.7%
+Template shifted by (0, 0) px: F1 without registration 0.893, with registration 0.909
+Template shifted by (1, 0) px: F1 without registration 0.757, with registration 0.876
+Template shifted by (2, 1) px: F1 without registration 0.595, with registration 0.846
+Template shifted by (3, 1) px: F1 without registration 0.397, with registration 0.831
+Template shifted by (4, 2) px: F1 without registration 0.178, with registration 0.846
+Template shifted by (6, 3) px: F1 without registration 0.136, with registration 0.831
+Template shifted by (8, 4) px: F1 without registration 0.117, with registration 0.809
+Saved: D:\Study\Semester 7\EE-333 Digital Image Processing\Project\outputs\E2_registration.png
+
+==============================================================================
+E3: PARAMETER TUNING ON TRAIN/VAL (class-agnostic detection)
+==============================================================================
+r = 1, amin =  5: P 0.633  R 0.989  F1 0.772
+r = 1, amin = 10: P 0.710  R 0.986  F1 0.825
+r = 1, amin = 15: P 0.745  R 0.978  F1 0.846
+r = 1, amin = 20: P 0.767  R 0.969  F1 0.857
+r = 1, amin = 30: P 0.801  R 0.934  F1 0.863
+r = 2, amin =  5: P 0.905  R 0.971  F1 0.937
+r = 2, amin = 10: P 0.929  R 0.963  F1 0.946
+r = 2, amin = 15: P 0.938  R 0.946  F1 0.942
+r = 2, amin = 20: P 0.943  R 0.929  F1 0.936
+r = 2, amin = 30: P 0.951  R 0.864  F1 0.905
+r = 3, amin =  5: P 0.955  R 0.911  F1 0.932
+r = 3, amin = 10: P 0.965  R 0.895  F1 0.928
+r = 3, amin = 15: P 0.970  R 0.870  F1 0.917
+r = 3, amin = 20: P 0.973  R 0.842  F1 0.902
+r = 3, amin = 30: P 0.975  R 0.779  F1 0.866
+Selected: r = 2, amin = 10 (train/val F1 0.946)
+
+==============================================================================
+E4: ABLATION ON THE TEST SET (class-agnostic detection, all 500 pairs)
+==============================================================================
+Full pipeline                      P 0.872  R 0.953  F1 0.911   (TP 2993, FP 440, FN 147)
+No median filter                   P 0.875  R 0.955  F1 0.913   (TP 2998, FP 427, FN 142)
+No registration                    P 0.828  R 0.950  F1 0.885   (TP 2984, FP 618, FN 156)
+Registration without verification  P 0.742  R 0.952  F1 0.834   (TP 2989, FP 1040, FN 151)
+No opening                         P 0.558  R 0.976  F1 0.710   (TP 3066, FP 2430, FN 74)
+No closing                         P 0.836  R 0.953  F1 0.891   (TP 2993, FP 586, FN 147)
+Plain XOR (no tolerance, r = 0)    P 0.314  R 0.987  F1 0.476   (TP 3100, FP 6785, FN 40)
+Fixed threshold 128                P 0.872  R 0.953  F1 0.911   (TP 2993, FP 440, FN 147)
+K-means threshold                  P 0.872  R 0.953  F1 0.911   (TP 2993, FP 440, FN 147)
+Saved: D:\Study\Semester 7\EE-333 Digital Image Processing\Project\outputs\E4_ablation.png
+
+==============================================================================
+E5: DEFECT CLASSIFICATION (train on train/val, evaluate on test)
+==============================================================================
+Feature extraction for 1500 pairs: 23.0 s
+Registration shift accepted by the verification step in 14.1% of pairs
+Candidates: train 7121 (461 false alarms), test 3433 (422 false alarms)
+Rules (no training)  type accuracy on true defects 0.973 | detection P 0.872 R 0.953 F1 0.911 | class-aware P 0.849 R 0.928 F1 0.887
+kNN (k = 5)          type accuracy on true defects 0.968 | detection P 0.956 R 0.942 F1 0.949 | class-aware P 0.937 R 0.924 F1 0.930
+SVM (RBF)            type accuracy on true defects 0.973 | detection P 0.970 R 0.942 F1 0.956 | class-aware P 0.956 R 0.928 F1 0.942
+Random forest        type accuracy on true defects 0.984 | detection P 0.966 R 0.948 F1 0.957 | class-aware P 0.956 R 0.939 F1 0.948
+
+Per-class F1 (class-aware, IoU > 0.33):
+model                      open      short  mousebite       spur     copper   pin-hole
+Rules (no training)       0.868      0.920      0.833      0.806      0.985      0.954
+kNN (k = 5)               0.879      0.935      0.884      0.948      0.982      0.984
+SVM (RBF)                 0.891      0.943      0.907      0.957      0.990      0.991
+Random forest             0.903      0.944      0.915      0.967      0.990      0.991
+Best model (class-aware F1): Random forest
+Saved: D:\Study\Semester 7\EE-333 Digital Image Processing\Project\outputs\E5_confusion.png
+Saved: D:\Study\Semester 7\EE-333 Digital Image Processing\Project\outputs\E5_feature_importance.png
+Top 8 features (random forest): ring_cu_temp 0.173, d_components 0.167, n_conductors_touched 0.121, mean_gray_diff 0.076, dist_to_edge 0.068, extra_frac 0.066, d_holes 0.065, edge_density_diff 0.065
+Saved: D:\Study\Semester 7\EE-333 Digital Image Processing\Project\outputs\E5_detections.png
+Saved: D:\Study\Semester 7\EE-333 Digital Image Processing\Project\outputs\E5_pipeline_stages.png
+
+==============================================================================
+E6: NOISE ROBUSTNESS AND RESTORATION (150 test pairs)
+==============================================================================
+clean              none 0.913  median3 0.909  median5 0.905  gauss 0.908  glpf 0.900
+Gaussian sd 50     none 0.912  median3 0.911  median5 0.905  gauss 0.907  glpf 0.900
+Gaussian sd 80     none 0.892  median3 0.901  median5 0.897  gauss 0.905  glpf 0.892
+Gaussian sd 110    none 0.840  median3 0.865  median5 0.852  gauss 0.892  glpf 0.883
+Salt & pepper 10%  none 0.900  median3 0.905  median5 0.898  gauss 0.905  glpf 0.896
+Salt & pepper 20%  none 0.873  median3 0.884  median5 0.874  gauss 0.894  glpf 0.888
+Salt & pepper 35%  none 0.797  median3 0.798  median5 0.834  gauss 0.546  glpf 0.854
+Saved: D:\Study\Semester 7\EE-333 Digital Image Processing\Project\outputs\E6_noise_restoration.png
+Saved: D:\Study\Semester 7\EE-333 Digital Image Processing\Project\outputs\E6_noise_examples.png
+
+==============================================================================
+E7: GLOBAL vs CLUSTERING vs LOCAL THRESHOLDING (100 test pairs)
+==============================================================================
+uniform              fixed      copper-mask IoU vs clean 1.000   detection F1 0.924
+uniform              otsu       copper-mask IoU vs clean 1.000   detection F1 0.924
+uniform              kmeans     copper-mask IoU vs clean 1.000   detection F1 0.924
+uniform              meanshift  copper-mask IoU vs clean 1.000   detection F1 0.924
+uniform              adaptive   copper-mask IoU vs clean 0.807   detection F1 0.666
+uniform              sauvola    copper-mask IoU vs clean 0.865   detection F1 0.748
+uniform              tile_otsu  copper-mask IoU vs clean 0.999   detection F1 0.921
+ramp, strength 0.5   fixed      copper-mask IoU vs clean 1.000   detection F1 0.924
+ramp, strength 0.5   otsu       copper-mask IoU vs clean 1.000   detection F1 0.924
+ramp, strength 0.5   kmeans     copper-mask IoU vs clean 1.000   detection F1 0.924
+ramp, strength 0.5   meanshift  copper-mask IoU vs clean 1.000   detection F1 0.924
+ramp, strength 0.5   adaptive   copper-mask IoU vs clean 0.793   detection F1 0.648
+ramp, strength 0.5   sauvola    copper-mask IoU vs clean 0.819   detection F1 0.666
+ramp, strength 0.5   tile_otsu  copper-mask IoU vs clean 0.998   detection F1 0.918
+ramp, strength 1.0   fixed      copper-mask IoU vs clean 0.496   detection F1 0.346
+ramp, strength 1.0   otsu       copper-mask IoU vs clean 0.466   detection F1 0.328
+ramp, strength 1.0   kmeans     copper-mask IoU vs clean 0.465   detection F1 0.327
+ramp, strength 1.0   meanshift  copper-mask IoU vs clean 0.512   detection F1 0.354
+ramp, strength 1.0   adaptive   copper-mask IoU vs clean 0.756   detection F1 0.608
+ramp, strength 1.0   sauvola    copper-mask IoU vs clean 0.731   detection F1 0.582
+ramp, strength 1.0   tile_otsu  copper-mask IoU vs clean 0.988   detection F1 0.880
+Saved: D:\Study\Semester 7\EE-333 Digital Image Processing\Project\outputs\E7_thresholding_examples.png
+
+==============================================================================
+E8: IMAGE COMPRESSION (150 test pairs)
+==============================================================================
+Run-length symbols: mean entropy 6.305 bits/run, Huffman mean code length 6.335 bits/run (coding efficiency 99.5%)
+Storage per image (bits per pixel): 8-bit grey 8.000 | original JPEG 0.733 | binary 1 bpp 1.000 | binary PNG 0.2165 | RLE + Huffman 0.0972
+Compression ratio vs 8-bit grey: JPEG 10.9:1, binary PNG 36.9:1, RLE + Huffman 82.3:1
+JPEG quality  95: 0.771 bpp (ratio  10.4:1), PSNR 56.18 dB, detection F1 0.909
+JPEG quality  75: 0.498 bpp (ratio  16.1:1), PSNR 51.27 dB, detection F1 0.909
+JPEG quality  50: 0.401 bpp (ratio  20.0:1), PSNR 36.77 dB, detection F1 0.909
+JPEG quality  30: 0.344 bpp (ratio  23.2:1), PSNR 34.76 dB, detection F1 0.909
+JPEG quality  15: 0.263 bpp (ratio  30.5:1), PSNR 31.28 dB, detection F1 0.909
+JPEG quality   5: 0.194 bpp (ratio  41.3:1), PSNR 26.66 dB, detection F1 0.906
+Saved: D:\Study\Semester 7\EE-333 Digital Image Processing\Project\outputs\E8_jpeg_tradeoff.png
+
+==============================================================================
+E9: RUNTIME PER IMAGE PAIR (single CPU core, 100 test pairs)
+==============================================================================
+  load      :    1.53 ms
+  restore   :    0.21 ms
+  binarize  :    0.87 ms
+  register  :   12.37 ms
+  morphology:    3.66 ms
+  features  :   10.24 ms
+  classify  :    0.23 ms (random forest, per image)
+Total: 29.7 ms per pair  ->  33.7 pairs/s on one core (CPU: 16 logical cores available)
+
+All outputs are in: D:\Study\Semester 7\EE-333 Digital Image Processing\Project\outputs

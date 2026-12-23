@@ -1,0 +1,10 @@
+# Project 1 (CuPy is optional: preinstalled on Kaggle GPU notebooks; CPU fallback otherwise)
+numpy
+scipy
+scikit-image
+matplotlib
+pynvml        # GPU energy measurement in the extras script (optional)
+# Project 2
+opencv-python
+scikit-learn
+joblib

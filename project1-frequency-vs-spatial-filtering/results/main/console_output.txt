@@ -1,0 +1,62 @@
+CUDA GPU detected: Tesla T4
+Backend       : GPU (CuPy)
+Working dtype : <class 'numpy.float32'>
+
+CMS ID: 461653
+XX = 46, YY = 16, ZZ = 53
+sigma = 5, sigma_large = 53
+
+Image shape : (256, 256)
+Image min/max: 7.0 253.0
+Saved: /kaggle/working/outputs/q1_1_spectrum_grayscale.png
+
+Saved: /kaggle/working/outputs/q1_1_spectrum_colored.png
+
+Saved: /kaggle/working/outputs/q1_1_spectrum_combined.png
+
+Saved: /kaggle/working/outputs/q1_2_glpf.png
+
+Saved: /kaggle/working/outputs/q1_3_ghpf.png
+
+Kernel size for sigma=5       : k = 31
+Kernel size for sigma_large=53: k = 319
+Saved: /kaggle/working/outputs/q2_spatial_sigma5.png
+
+Saved: /kaggle/working/outputs/q3_spatial_vs_freq.png
+
+Saved: /kaggle/working/outputs/q4_matched_comparison.png
+
+Saved: /kaggle/working/outputs/q2_q3_sigma_large.png
+
+
+================ TIMING RESULTS ================
+Backend: GPU (CuPy) - Tesla T4   dtype: float32
+Timed runs after 1 warm-up: spatial sigma=5: 3, spatial sigma=53: 3, FFT: 20
+Spatial   sigma=5   k=31   min=   1.397 ms (0.0014 s)  avg=   1.436 ms (0.0014 s)
+Spatial   sigma=53  k=319  min=  58.845 ms (0.0588 s)  avg=  83.830 ms (0.0838 s)
+Frequency D0=5          min=   0.454 ms (0.0005 s)  avg=   0.513 ms (0.0005 s)
+Frequency D0=53         min=   0.489 ms (0.0005 s)  avg=   0.549 ms (0.0005 s)
+------------------------------------------------
+Speed-up of FFT, sigma=5       : 3.1x (min), 2.8x (avg)
+Speed-up of FFT, sigma=53      : 120x (min), 153x (avg)
+Spatial growth k=31 -> k=319  : theory (k ratio)^2 = 106x, measured = 42x
+FFT time ratio D0=53 / D0=5    : 1.08
+Time saved per image (sigma=53) : 0.0584 s  ->  16.2 h per million images
+Padded-FFT pixel count for k=319   : 5.0x the unpadded image
+FFT faster than spatial at k = 31 : True
+------------------------------------------------
+MSE whole image (sigma=5 vs D0=5)   : 99.9049   (RMSE 10.00 grey levels, PSNR 28.13 dB)
+MSE central crop (20-px border excluded)  : 83.9636
+Equivalent spatial sigma of D0=46: 0.886 px, of D0=16: 2.546 px
+Matched D0 = M/(2*pi*sigma) = 8.149  (D0=5 <-> spatial sigma 8.149 px)
+  MSE whole image                    : 21.6221
+  MSE interior (20-px border excluded): 0.0085
+  Mean sq. error, 20-px border band   : 75.0333
+  Mean sq. error, interior           : 0.0085
+  MSE whole image, symmetric-padded FFT (45 px): 0.0065
+sigma_large=53: D0=53 <-> spatial sigma 0.769 px; spatial sigma=53 <-> D0 0.769
+  MSE (freq D0=53 vs original image)        : 104.9631
+  MSE (spatial sigma=53 vs freq D0=53)     : 2295.6459
+  MSE (spatial sigma=53 vs matched D0=0.77)  : whole 189.1539, 60-px interior 13.6675
+================================================
+All output files are in: /kaggle/working/outputs

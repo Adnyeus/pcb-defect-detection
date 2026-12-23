@@ -1,0 +1,10 @@
+config,precision,recall,F1,TP,FP,FN
+Full pipeline,0.8718,0.9532,0.9107,2993,440,147
+No median filter,0.8753,0.9548,0.9133,2998,427,142
+No registration,0.8284,0.9503,0.8852,2984,618,156
+Registration without verification,0.7419,0.9519,0.8339,2989,1040,151
+No opening,0.5579,0.9764,0.7101,3066,2430,74
+No closing,0.8363,0.9532,0.8909,2993,586,147
+Plain XOR (no tolerance, r = 0),0.3136,0.9873,0.4760,3100,6785,40
+Fixed threshold 128,0.8718,0.9532,0.9107,2993,440,147
+K-means threshold,0.8718,0.9532,0.9107,2993,440,147

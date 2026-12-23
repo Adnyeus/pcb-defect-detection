@@ -1,0 +1,116 @@
+Dataset root: ./DeepPCB/PCBData
+Train/val pairs: 1000   Test pairs: 500
+Defects per class (train / test):
+  1 open      :  1283 /   659
+  2 short     :  1028 /   478
+  3 mousebite :  1379 /   586
+  4 spur      :  1142 /   483
+  5 copper    :  1010 /   464
+  6 pin-hole  :  1031 /   470
+Loaded classifier: ./rf_deeppcb.joblib
+
+Board size 100.0 mm, processing at 20 px/mm (2000 x 2000 px); tolerance 0.25 mm
+
+==============================================================================
+TOP SIDE  (Top_Layer.jpeg vs PocketPal_PCB.GTL)
+==============================================================================
+Photo 897 x 1600 px; board found, native resolution 7.1 px/mm
+Orientation: rotated 270 deg (gap IoU 0.476 after corner warp)
+Gap IoU after ECC homography refinement: 0.705
+Tolerance comparison: 132 candidate regions; random forest keeps 128 as defects and rejects 4 as false alarms
+   open      : random forest   6 | rules  42
+   short     : random forest  17 | rules  28
+   mousebite : random forest  13 | rules  14
+   spur      : random forest   2 | rules  12
+   copper    : random forest  22 | rules   1
+   pin-hole  : random forest  68 | rules  35
+Connectivity check: 0 short(s) with the gap not etched, 9 possible short(s) with the gap partly etched, 18 possible open(s)
+   possible at x =  64.3 mm, y =  52.7 mm (corrected photo, from its top-left corner)
+   possible at x =  95.0 mm, y =   2.5 mm (corrected photo, from its top-left corner)
+   possible at x =  95.3 mm, y =  18.8 mm (corrected photo, from its top-left corner)
+   possible at x =  68.8 mm, y =  41.4 mm (corrected photo, from its top-left corner)
+   possible at x =  21.1 mm, y =  48.7 mm (corrected photo, from its top-left corner)
+   possible at x =  16.2 mm, y =  34.8 mm (corrected photo, from its top-left corner)
+   possible at x =  48.1 mm, y =  39.8 mm (corrected photo, from its top-left corner)
+   possible at x =  61.5 mm, y =  57.6 mm (corrected photo, from its top-left corner)
+   possible at x =  90.7 mm, y =  95.2 mm (corrected photo, from its top-left corner)
+   open     at x =  21.9 mm, y =   7.4 mm (corrected photo, from its top-left corner)
+   open     at x =  25.1 mm, y =  11.8 mm (corrected photo, from its top-left corner)
+   open     at x =  24.8 mm, y =  15.7 mm (corrected photo, from its top-left corner)
+   open     at x =   8.9 mm, y =  12.8 mm (corrected photo, from its top-left corner)
+   open     at x =  89.7 mm, y =  22.8 mm (corrected photo, from its top-left corner)
+   open     at x =  19.9 mm, y =  23.2 mm (corrected photo, from its top-left corner)
+   open     at x =  35.3 mm, y =  24.6 mm (corrected photo, from its top-left corner)
+   open     at x =  61.8 mm, y =  57.1 mm (corrected photo, from its top-left corner)
+   open     at x =   2.5 mm, y =  37.2 mm (corrected photo, from its top-left corner)
+   open     at x =   4.5 mm, y =  61.5 mm (corrected photo, from its top-left corner)
+   open     at x =  87.6 mm, y =  59.8 mm (corrected photo, from its top-left corner)
+   open     at x =  71.2 mm, y =  61.5 mm (corrected photo, from its top-left corner)
+   open     at x =   4.5 mm, y =  70.0 mm (corrected photo, from its top-left corner)
+   open     at x =  77.0 mm, y =  71.8 mm (corrected photo, from its top-left corner)
+   open     at x =  15.1 mm, y =  93.0 mm (corrected photo, from its top-left corner)
+   open     at x =  23.1 mm, y =  74.0 mm (corrected photo, from its top-left corner)
+   open     at x =  16.1 mm, y =  91.8 mm (corrected photo, from its top-left corner)
+   open     at x =  21.6 mm, y =  86.3 mm (corrected photo, from its top-left corner)
+
+==============================================================================
+BOTTOM SIDE  (Bottom_Layer.jpeg vs PocketPal_PCB.GBL)
+==============================================================================
+Photo 897 x 1600 px; board found, native resolution 6.9 px/mm
+Orientation: mirrored, rotated 90 deg (gap IoU 0.326 after corner warp)
+Gap IoU after ECC homography refinement: 0.415
+Tolerance comparison: 118 candidate regions; random forest keeps 114 as defects and rejects 4 as false alarms
+   open      : random forest   0 | rules   6
+   short     : random forest  56 | rules  80
+   mousebite : random forest   3 | rules   6
+   spur      : random forest   1 | rules  17
+   copper    : random forest  40 | rules   0
+   pin-hole  : random forest  14 | rules   9
+Connectivity check: 27 short(s) with the gap not etched, 14 possible short(s) with the gap partly etched, 0 possible open(s)
+   short    at x =   2.5 mm, y =   2.5 mm (corrected photo, from its top-left corner)
+   possible at x =  24.4 mm, y =   4.1 mm (corrected photo, from its top-left corner)
+   possible at x =  33.7 mm, y =   7.5 mm (corrected photo, from its top-left corner)
+   short    at x =  45.0 mm, y =   8.0 mm (corrected photo, from its top-left corner)
+   possible at x =  55.7 mm, y =   9.9 mm (corrected photo, from its top-left corner)
+   possible at x =  82.3 mm, y =  10.6 mm (corrected photo, from its top-left corner)
+   short    at x =  90.7 mm, y =  10.6 mm (corrected photo, from its top-left corner)
+   short    at x =  95.2 mm, y =  10.6 mm (corrected photo, from its top-left corner)
+   short    at x =  87.2 mm, y =  10.6 mm (corrected photo, from its top-left corner)
+   possible at x =  28.0 mm, y =  13.7 mm (corrected photo, from its top-left corner)
+   short    at x =  86.9 mm, y =  13.8 mm (corrected photo, from its top-left corner)
+   possible at x =  25.3 mm, y =  18.8 mm (corrected photo, from its top-left corner)
+   short    at x =  90.7 mm, y =  16.2 mm (corrected photo, from its top-left corner)
+   possible at x =  37.3 mm, y =  18.1 mm (corrected photo, from its top-left corner)
+   short    at x =  40.0 mm, y =  17.4 mm (corrected photo, from its top-left corner)
+   possible at x =  32.8 mm, y =  20.6 mm (corrected photo, from its top-left corner)
+   possible at x =  47.5 mm, y =  17.4 mm (corrected photo, from its top-left corner)
+   possible at x =  50.6 mm, y =  17.4 mm (corrected photo, from its top-left corner)
+   short    at x =  59.6 mm, y =  22.2 mm (corrected photo, from its top-left corner)
+   short    at x =  76.8 mm, y =  22.5 mm (corrected photo, from its top-left corner)
+   short    at x =  82.1 mm, y =  22.8 mm (corrected photo, from its top-left corner)
+   short    at x =  90.7 mm, y =  22.8 mm (corrected photo, from its top-left corner)
+   short    at x =  95.2 mm, y =  22.8 mm (corrected photo, from its top-left corner)
+   short    at x =  86.9 mm, y =  22.8 mm (corrected photo, from its top-left corner)
+   short    at x =  59.6 mm, y =  24.9 mm (corrected photo, from its top-left corner)
+   short    at x =  86.9 mm, y =  25.9 mm (corrected photo, from its top-left corner)
+   short    at x =  59.6 mm, y =  27.4 mm (corrected photo, from its top-left corner)
+   possible at x =  50.5 mm, y =  27.8 mm (corrected photo, from its top-left corner)
+   short    at x =  90.8 mm, y =  28.3 mm (corrected photo, from its top-left corner)
+   short    at x =  76.8 mm, y =  34.7 mm (corrected photo, from its top-left corner)
+   short    at x =  82.0 mm, y =  34.8 mm (corrected photo, from its top-left corner)
+   short    at x =  86.9 mm, y =  34.9 mm (corrected photo, from its top-left corner)
+   short    at x =  90.8 mm, y =  34.8 mm (corrected photo, from its top-left corner)
+   short    at x =  95.3 mm, y =  34.8 mm (corrected photo, from its top-left corner)
+   short    at x =  86.8 mm, y =  37.9 mm (corrected photo, from its top-left corner)
+   short    at x =  90.8 mm, y =  40.4 mm (corrected photo, from its top-left corner)
+   possible at x =  33.0 mm, y =  45.8 mm (corrected photo, from its top-left corner)
+   possible at x =  82.1 mm, y =  47.0 mm (corrected photo, from its top-left corner)
+   short    at x =   3.2 mm, y =  95.4 mm (corrected photo, from its top-left corner)
+   short    at x =   5.8 mm, y =  95.4 mm (corrected photo, from its top-left corner)
+   possible at x =   8.4 mm, y =  95.4 mm (corrected photo, from its top-left corner)
+Saved: ./realboard_outputs/R1_alignment.png
+Saved: ./realboard_outputs/R2_segmentation.png
+Saved: ./realboard_outputs/R3_detections.png
+
+Saved: ./realboard_outputs/realboard_detections.csv
+All outputs are in: ./realboard_outputs

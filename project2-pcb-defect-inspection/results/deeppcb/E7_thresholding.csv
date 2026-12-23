@@ -1,0 +1,22 @@
+condition,method,mask_IoU,F1
+uniform,fixed,1.0000,0.9240
+uniform,otsu,1.0000,0.9240
+uniform,kmeans,1.0000,0.9240
+uniform,meanshift,1.0000,0.9240
+uniform,adaptive,0.8072,0.6659
+uniform,sauvola,0.8648,0.7478
+uniform,tile_otsu,0.9986,0.9206
+ramp, strength 0.5,fixed,1.0000,0.9240
+ramp, strength 0.5,otsu,1.0000,0.9240
+ramp, strength 0.5,kmeans,1.0000,0.9240
+ramp, strength 0.5,meanshift,1.0000,0.9240
+ramp, strength 0.5,adaptive,0.7930,0.6476
+ramp, strength 0.5,sauvola,0.8187,0.6655
+ramp, strength 0.5,tile_otsu,0.9984,0.9175
+ramp, strength 1.0,fixed,0.4963,0.3457
+ramp, strength 1.0,otsu,0.4655,0.3282
+ramp, strength 1.0,kmeans,0.4654,0.3268
+ramp, strength 1.0,meanshift,0.5119,0.3544
+ramp, strength 1.0,adaptive,0.7561,0.6080
+ramp, strength 1.0,sauvola,0.7314,0.5821
+ramp, strength 1.0,tile_otsu,0.9880,0.8799
