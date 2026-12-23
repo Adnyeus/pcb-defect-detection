@@ -3,7 +3,7 @@
 **Ebad Naeem** · DE-45 Mechatronics (Syndicate C) · NUST · Fall 2026
 Instructor: Lt. Col. Adnan Khalil
 
-This repository holds the two image-processing projects I submitted for EE-333:
+This repository holds the two image-processing projects I submitted for my Digital Image Processing course:
 
 | # | Project | What it does | Folder |
 |---|---|---|---|
